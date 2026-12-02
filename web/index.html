@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G2 Hub</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>G2 Hub</h1>
+    <div id="conn" class="pill">connecting…</div>
+  </header>
+  <div id="alerts"></div>
+  <main>
+    <section class="card" id="modes-card">
+      <h2>Mode</h2>
+      <div id="modes"></div>
+      <div class="row"><button id="menu-btn">Open menu on glasses</button></div>
+    </section>
+
+    <section class="card">
+      <h2>On the glasses</h2>
+      <pre id="screen" class="glasses"></pre>
+      <div class="label">Corner box</div>
+      <pre id="corner" class="glasses small"></pre>
+      <div class="label">Last input: <span id="last-input">-</span></div>
+    </section>
+
+    <section class="card wide">
+      <h2>Equipment for <span id="eq-mode"></span></h2>
+      <div id="equipment"></div>
+      <div class="row">
+        <button id="preflight-btn">Run preflight (all modes)</button>
+        <span id="preflight-info" class="label"></span>
+      </div>
+      <div id="preflight-out"></div>
+    </section>
+
+    <section class="card wide mode-panel" data-mode="agenda">
+      <h2>Agenda</h2>
+      <div id="agenda"></div>
+    </section>
+
+    <section class="card wide mode-panel" data-mode="espnow">
+      <h2>ESP-NOW poll</h2>
+      <div id="espnow"></div>
+      <div class="row"><button id="espnow-reset">Reset tally</button></div>
+    </section>
+
+    <section class="card wide mode-panel" data-mode="checklist">
+      <h2>Checklist</h2>
+      <form id="task-form" class="row">
+        <input id="task-input" placeholder="New task" autocomplete="off" maxlength="200">
+        <button>Add</button>
+      </form>
+      <ul id="tasks"></ul>
+    </section>
+
+    <section class="card wide mode-panel" data-mode="notepad">
+      <h2>Notepad</h2>
+      <textarea id="note" rows="8" placeholder="Type here; it appears on the glasses"></textarea>
+      <div class="label"><span id="note-count">0</span> characters</div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

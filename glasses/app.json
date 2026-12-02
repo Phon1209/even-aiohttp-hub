@@ -1,0 +1,13 @@
+{
+  "package_id": "com.example.g2hub",
+  "edition": "202601",
+  "name": "G2 Hub",
+  "version": "0.1.0",
+  "min_app_version": "2.0.0",
+  "min_sdk_version": "0.0.10",
+  "entrypoint": "index.html",
+  "permissions": [
+    { "name": "network", "desc": "Receive text from the hub on your laptop.", "whitelist": ["ws://192.168.31.236:8790"] }
+  ],
+  "supported_languages": ["en"]
+}
