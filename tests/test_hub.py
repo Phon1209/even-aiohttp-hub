@@ -71,13 +71,13 @@ def test_menu_navigation_and_mode_switch(core):
         assert core.menu_open and "Select mode" in core.screen()[0]
         await core.on_gesture(4, 1)  # white: down
         await core.on_gesture(2, 1)  # red: select
-        assert not core.menu_open and core.active_id == "espnow"
+        assert not core.menu_open and core.active_id == "tally"
         assert core.notice is not None
-        assert core.store.get("last_mode") == "espnow"
+        assert core.store.get("last_mode") == "tally"
         await core.on_gesture(6, 2)
         await core.on_key("down")
         await core.on_key("tap")
-        assert core.active_id == "checklist"
+        assert core.active_id == "raise"  # menu order: agenda, tally, raise, checklist, notepad
     run(go())
 
 
@@ -151,5 +151,34 @@ def test_display_confirmation(tmp_path):
 
 def test_preflight_runs_without_hardware(core):
     result = run(health.preflight(core))
-    assert set(result["modes"]) == {"agenda", "espnow", "checklist", "notepad"}
+    assert set(result["modes"]) == {"agenda", "tally", "raise", "checklist", "notepad"}
     assert "Result:" in health.format_preflight(result)
+
+
+# ---- hand raise ------------------------------------------------------------------------------
+def test_hand_raise_queue_and_first_only(core):
+    async def go():
+        r = core.modes["raise"]
+        core.handle_espnow_line("P aa:01 5 1 1 1 90 -50")      # ignored: mode not active
+        assert r.queue == []
+        await core.set_mode("raise")
+        core.notice = None  # the launch notice would cover the screen for 6 s
+        core.handle_espnow_line("P aa:01 5 2 1 1 90 -50")
+        core.handle_espnow_line("P aa:02 5 1 2 1 90 -50")
+        core.handle_espnow_line("P aa:01 5 3 1 1 90 -50")      # same remote again: already raised
+        core.handle_espnow_line("P aa:02 5 1 2 1 90 -50")      # retry copy: duplicate
+        assert [e["mac"] for e in r.queue] == ["aa:01", "aa:02"]
+        assert core.screen()[0].startswith("Hand raise") and "1. R1" in core.screen()[0]
+        await core.on_gesture(1, 1)                            # yellow: next hand
+        assert [e["mac"] for e in r.queue] == ["aa:02"]
+        await core.on_gesture(2, 1)                            # red: first-only, clears the round
+        assert r.first_only and r.queue == []
+        core.handle_espnow_line("P aa:03 5 1 1 1 90 -50")
+        core.handle_espnow_line("P aa:04 5 1 1 1 90 -50")      # too late
+        assert [e["mac"] for e in r.queue] == ["aa:03"] and r.late == 1
+        assert ">>>" in core.screen()[0]
+        core.set_remote_name("aa:03", "Anna")
+        assert "Anna" in core.screen()[0]
+        await core.on_gesture(4, 1)                            # white: new round
+        assert r.queue == [] and r.late == 0
+    run(go())

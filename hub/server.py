@@ -3,7 +3,7 @@
   WS   /              glasses app (upgrade on the root path, the same contract as gatt-combo-demo)
   WS   /ws/web        control web page: full state pushed on every change
   GET  /              the web page (when not a WebSocket upgrade)
-  REST /api/...       state, mode, health/preflight, checklist, notepad, espnow, say
+  REST /api/...       state, mode, health/preflight, checklist, notepad, tally, raise, say
   POST /gesture /input   simulate the clicker / the glasses (testing)
 """
 
@@ -19,6 +19,7 @@ from . import health
 from .core import Core
 from .modes.checklist import ChecklistMode
 from .modes.notepad import NotepadMode
+from .modes.raise_hand import RaiseHandMode
 
 log = logging.getLogger("hub.server")
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
@@ -39,6 +40,7 @@ async def _body(request: web.Request) -> dict:
 def make_app(core: Core) -> web.Application:
     checklist: ChecklistMode = core.modes["checklist"]  # type: ignore[assignment]
     notepad: NotepadMode = core.modes["notepad"]  # type: ignore[assignment]
+    raise_hand: RaiseHandMode = core.modes["raise"]  # type: ignore[assignment]
 
     # ---- glasses WebSocket ---------------------------------------------------------
     async def glasses_ws(request: web.Request) -> web.WebSocketResponse:
@@ -166,9 +168,23 @@ def make_app(core: Core) -> web.Application:
         await core.push()
         return _json({"ok": True})
 
-    # espnow
-    async def es_reset(_r: web.Request) -> web.Response:
+    # tally, hand raise, remote names
+    async def tally_reset(_r: web.Request) -> web.Response:
         core.tally.reset()
+        await core.push()
+        return _json({"ok": True})
+
+    async def raise_action(r: web.Request) -> web.Response:
+        action = r.match_info["action"]
+        fn = {"next": raise_hand.next, "clear": raise_hand.clear, "first-only": raise_hand.toggle_first_only}.get(action)
+        if fn is None:
+            return _json({"error": "action must be next, clear or first-only"}, 404)
+        fn()
+        await core.push()
+        return _json({"ok": True})
+
+    async def remote_rename(r: web.Request) -> web.Response:
+        core.set_remote_name(r.match_info["mac"], str((await _body(r)).get("name", "")))
         await core.push()
         return _json({"ok": True})
 
@@ -191,5 +207,7 @@ def make_app(core: Core) -> web.Application:
     app.router.add_post("/api/checklist/{id}/select", cl_select)
     app.router.add_get("/api/notepad", np_get)
     app.router.add_put("/api/notepad", np_put)
-    app.router.add_post("/api/espnow/reset", es_reset)
+    app.router.add_post("/api/tally/reset", tally_reset)
+    app.router.add_post("/api/raise/{action}", raise_action)
+    app.router.add_put("/api/remotes/{mac}", remote_rename)
     return app

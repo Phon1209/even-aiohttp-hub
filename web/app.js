@@ -73,7 +73,8 @@ function render() {
   // per-mode panels
   document.querySelectorAll('.mode-panel').forEach((p) => p.classList.toggle('show', p.dataset.mode === s.mode));
   if (s.mode === 'agenda') renderAgenda(s.data.agenda);
-  if (s.mode === 'espnow') renderEspNow(s.data.espnow);
+  if (s.mode === 'tally') renderTally(s.data.tally);
+  if (s.mode === 'raise') renderRaise(s.data.raise, s.data.tally);
   if (s.mode === 'checklist') renderChecklist(s.data.checklist);
   if (s.mode === 'notepad') renderNotepad(s.data.notepad);
 }
@@ -104,10 +105,12 @@ function renderAgenda(d) {
       h('button', { onclick: () => api('/gesture?mask=2&kind=1', 'POST') }, 'Timer')));
 }
 
-function renderEspNow(d) {
+function nameOf(d, r) { return (d.names && d.names[r.mac]) || r.label; }
+
+function renderTally(d) {
   const latest = Object.entries(d.latest);
   const max = Math.max(1, ...latest.map(([, n]) => n));
-  $('espnow').replaceChildren(
+  $('tally').replaceChildren(
     h('div', {}, `Receiver: ${d.receiver_mac || 'none'}${d.channel ? ' ch ' + d.channel : ''}`
       + (d.receiver_age != null ? `, heartbeat ${d.receiver_age}s ago` : '')),
     h('div', {}, `Presses ${d.total}  ·  answered ${d.answered}/${d.remotes.length} remotes  ·  duplicates dropped ${d.duplicates}  ·  missed ${d.missed}`),
@@ -116,11 +119,33 @@ function renderEspNow(d) {
       h('div', { class: 'bar', style: `width:${(n / max) * 60}%` }), String(n))),
     h('h2', {}, 'Remotes'),
     h('table', {}, h('tr', {}, ...['Remote', 'MAC', 'Answer', 'Presses', 'Missed', 'RSSI', 'Seen'].map((t) => h('th', {}, t))),
-      ...d.remotes.map((r) => h('tr', {}, h('td', {}, r.label), h('td', {}, r.mac), h('td', {}, r.last_answer),
+      ...d.remotes.map((r) => h('tr', {}, h('td', {}, nameOf(d, r)), h('td', {}, r.mac), h('td', {}, r.last_answer),
         h('td', {}, r.presses), h('td', {}, r.missed), h('td', {}, r.rssi + ' dBm'),
         h('td', {}, r.age == null ? '-' : r.age + 's ago')))));
 }
-$('espnow-reset').onclick = () => api('/api/espnow/reset', 'POST');
+$('tally-reset').onclick = () => api('/api/tally/reset', 'POST');
+
+function renderRaise(d, t) {
+  $('raise').replaceChildren(
+    h('div', {}, d.first_only ? 'First click only (buzzer): the first press wins.' : 'Queue: everyone who pressed, in order.'),
+    ...(d.queue.length ? d.queue.map((e, i) => h('div', { class: i === 0 ? 'big' : 'row' },
+      `${i + 1}. ${e.name}`, i ? h('span', { class: 'label' }, `  +${e.delta.toFixed(2)} s`) : ''))
+      : [h('div', { class: 'label' }, 'Waiting for a hand ...')]),
+    d.first_only ? h('div', { class: 'label' }, `Too late: ${d.late}`) : '');
+  $('raise-first').textContent = d.first_only ? 'Switch to queue' : 'Switch to first-only';
+  // name inputs: rebuilt only when the set of remotes changes, so typing is never interrupted
+  const key = t.remotes.map((r) => r.mac).join(',');
+  if ($('names').dataset.key !== key) {
+    $('names').dataset.key = key;
+    $('names').replaceChildren(...t.remotes.map((r) => h('div', { class: 'row' },
+      h('code', {}, `${r.label}  ${r.mac}`),
+      h('input', { value: (t.names && t.names[r.mac]) || '', placeholder: r.label, maxlength: '20',
+        onchange: (e) => api('/api/remotes/' + encodeURIComponent(r.mac), 'PUT', { name: e.target.value }) }))));
+  }
+}
+$('raise-next').onclick = () => api('/api/raise/next', 'POST');
+$('raise-clear').onclick = () => api('/api/raise/clear', 'POST');
+$('raise-first').onclick = () => api('/api/raise/first-only', 'POST');
 
 function renderChecklist(d) {
   $('tasks').replaceChildren(...d.tasks.map((t, i) => h('li',

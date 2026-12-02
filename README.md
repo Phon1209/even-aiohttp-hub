@@ -7,7 +7,8 @@ page for Notepad and Checklist.
 | Mode | What it does | Equipment |
 |---|---|---|
 | `agenda` | Design-jam agenda cards, tally, timer (was `gatt-combo-demo`) | G2 glasses app; clicker optional |
-| `espnow` | Live poll from per-student remotes, shared tally (was `espnow-demo`) | ESP32-C3 receiver on USB + remotes |
+| `tally` | Everyone answers A/B/C on their remote: live shared tally (was `espnow-demo`) | ESP32-C3 receiver on USB + remotes |
+| `raise` | Who raised a hand, in order of arrival; red switches to **first click only** (buzzer, later presses counted as too late). Yellow = next hand, white = new round. Remotes can be given names on the web page. Collects presses only while the mode is active | same as `tally` |
 | `checklist` | Tasks edited on the web page, stepped through on the glasses | G2 glasses app |
 | `notepad` | Text typed on the web page, shown (and scrolled) on the glasses | G2 glasses app |
 
@@ -25,7 +26,7 @@ Every launch of a mode lists the equipment it needs and what is missing, on the 
 
 Everything is `python run.py [options]`; the wrappers only find Python.
 Needs Python 3.10+, and Node 18+ for the glasses app (skipped with a warning if missing).
-`../glasses-mirror` must sit next to `hub/`.
+`git` and read access to `github.com/Phon1209/glasses-mirror` are needed once: npm installs it from GitHub (no local folder).
 
 Options: `--sim` (no BLE, fake ESP-NOW), `--no-ble`, `--serial auto|none|fake|PORT`, `--mode NAME`,
 `--simulator` (open the Even Hub simulator), `--tailscale`, `--no-glasses`, `--preflight`,

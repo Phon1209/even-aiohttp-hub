@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from .agenda import AgendaMode
 from .checklist import ChecklistMode
-from .espnow import EspNowMode
 from .notepad import NotepadMode
+from .raise_hand import RaiseHandMode
+from .tally import TallyMode
 
-MODE_CLASSES = [AgendaMode, EspNowMode, ChecklistMode, NotepadMode]
+MODE_CLASSES = [AgendaMode, TallyMode, RaiseHandMode, ChecklistMode, NotepadMode]

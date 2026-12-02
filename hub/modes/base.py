@@ -38,6 +38,10 @@ class Mode:
     async def on_key(self, key: str) -> None:
         return None
 
+    def on_remote_press(self, mac: str, now: float) -> None:
+        """A new (not duplicate) press from an ESP-NOW remote. Called for every mode, active or not."""
+        return None
+
     async def on_enter(self) -> None:
         return None
 

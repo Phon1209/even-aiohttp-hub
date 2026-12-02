@@ -251,11 +251,34 @@ class Core:
         ev = parse_line(line)
         if ev is None:
             return
-        msg = self.tally.apply(ev, time.monotonic())
+        now = time.monotonic()
+        msg = self.tally.apply(ev, now)
+        if ev["type"] == "press" and self.tally.last_result not in (None, "dup"):
+            for mode in self.modes.values():
+                mode.on_remote_press(ev["mac"], now)
         if msg:
             self.log.info("espnow: %s", msg)
         if ev["type"] in ("press", "pairing", "error") or msg:
             self.spawn(self.push())
+
+    # ---- remote names (a teacher can call R3 "Anna") ------------------------------------
+    def remote_names(self) -> dict[str, str]:
+        return dict(self.store.get("remote_names", {}) or {})
+
+    def remote_name(self, mac: str) -> str:
+        name = self.remote_names().get(mac)
+        if name:
+            return name
+        r = self.tally.remotes.get(mac)
+        return r.label if r else mac[-5:]
+
+    def set_remote_name(self, mac: str, name: str) -> None:
+        names = self.remote_names()
+        if name.strip():
+            names[mac] = name.strip()[:20]
+        else:
+            names.pop(mac, None)
+        self.store.set("remote_names", names)
 
     # ---- snapshot for the web page ----------------------------------------------
     def snapshot(self) -> dict[str, Any]:

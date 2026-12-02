@@ -29,7 +29,6 @@ ROOT = Path(__file__).resolve().parent
 VENV = ROOT / ".venv"
 GLASSES = ROOT / "glasses"
 LOGS = ROOT / "logs"
-MIRROR = ROOT.parent / "glasses-mirror"  # the glasses app's Vite config imports it
 IS_WINDOWS = sys.platform.startswith("win")
 HUB_PORT, VITE_PORT = 8790, 5175
 
@@ -83,14 +82,13 @@ def ensure_glasses() -> bool:
     if not node or not npm:
         say("! Node.js/npm not found: skipping the glasses app (install Node 18+; see README).")
         return False
-    if not (MIRROR / "vite-plugin.js").exists():
-        say(f"! {MIRROR} not found: the glasses app needs the glasses-mirror folder next to hub/. Skipping it.")
-        return False
-    if not (GLASSES / "node_modules" / "vite").exists():
-        say("Installing the glasses app packages (npm ci) ...")
+    if not (GLASSES / "node_modules" / "vite").exists() or not (GLASSES / "node_modules" / "glasses-mirror").exists():
+        # glasses-mirror comes from github:Phon1209/glasses-mirror, so git and GitHub access are needed.
+        say("Installing the glasses app packages (npm ci; glasses-mirror is fetched from GitHub) ...")
         cmd = [npm, "ci" if (GLASSES / "package-lock.json").exists() else "install", "--no-audit", "--no-fund"]
         if subprocess.run(cmd, cwd=GLASSES).returncode != 0:
-            say("! npm install failed: skipping the glasses app.")
+            say("! npm install failed: skipping the glasses app. glasses-mirror is installed from "
+                "github:Phon1209/glasses-mirror, which needs git and access to that repo (SSH key or login).")
             return False
     return True
 

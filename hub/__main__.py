@@ -26,7 +26,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(prog="hub", description=__doc__)
     p.add_argument("--port", type=int, default=8790, help="HTTP + WebSocket port (default 8790)")
     p.add_argument("--host", default="0.0.0.0", help="address to listen on (default all interfaces)")
-    p.add_argument("--mode", help="start in this mode (agenda, espnow, checklist, notepad)")
+    p.add_argument("--mode", help="start in this mode (agenda, tally, raise, checklist, notepad)")
     p.add_argument("--no-ble", action="store_true", help="do not look for the BLE clicker")
     p.add_argument("--serial", default="auto",
                    help="ESP-NOW receiver port: auto (default), none, fake, or a port like COM3 or /dev/ttyACM0")

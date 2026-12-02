@@ -68,8 +68,13 @@ else
   ok "no firewall service running"
 fi
 
-echo "== Sibling folder glasses-mirror"
-if [[ -f ../glasses-mirror/vite-plugin.js ]]; then ok "found ../glasses-mirror"; else warn "../glasses-mirror is missing: copy it next to hub/ (the glasses app needs it)"; fi
+echo "== GitHub access for glasses-mirror (npm installs it from github:Phon1209/glasses-mirror)"
+command -v git >/dev/null || die "git is not installed (Fedora: sudo dnf install git, Arch: sudo pacman -S git)"
+if git ls-remote --exit-code git@github.com:Phon1209/glasses-mirror.git HEAD >/dev/null 2>&1    || git ls-remote --exit-code https://github.com/Phon1209/glasses-mirror.git HEAD >/dev/null 2>&1; then
+  ok "can reach the glasses-mirror repo"
+else
+  warn "Cannot read github.com/Phon1209/glasses-mirror: set up an SSH key or 'gh auth login' first"
+fi
 
 echo "== Hub environment"
 python3 run.py --setup-only

@@ -42,10 +42,22 @@
       <div id="agenda"></div>
     </section>
 
-    <section class="card wide mode-panel" data-mode="espnow">
-      <h2>ESP-NOW poll</h2>
-      <div id="espnow"></div>
-      <div class="row"><button id="espnow-reset">Reset tally</button></div>
+    <section class="card wide mode-panel" data-mode="tally">
+      <h2>Tally poll</h2>
+      <div id="tally"></div>
+      <div class="row"><button id="tally-reset">Reset tally</button></div>
+    </section>
+
+    <section class="card wide mode-panel" data-mode="raise">
+      <h2>Hand raise</h2>
+      <div id="raise"></div>
+      <div class="row">
+        <button id="raise-next">Next hand</button>
+        <button id="raise-clear">New round</button>
+        <button id="raise-first">Switch to first-only</button>
+      </div>
+      <div class="label">Remote names (shown on the glasses; leave empty for R1, R2 ...)</div>
+      <div id="names"></div>
     </section>
 
     <section class="card wide mode-panel" data-mode="checklist">

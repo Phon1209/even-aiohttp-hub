@@ -72,6 +72,7 @@ class Tally:
     channel: str = ""
     last_ready: float = 0.0   # monotonic time of the last receiver heartbeat
     last_error: str = ""
+    last_result: str | None = None  # result of the latest press: the answer, or 'dup'
 
     def remote(self, mac: str) -> Remote:
         if mac not in self.remotes:
@@ -105,6 +106,7 @@ class Tally:
     def apply(self, ev: dict[str, Any], now: float) -> str | None:
         """Update from a parsed event. Returns a log message, or None for nothing worth logging."""
         t = ev["type"]
+        self.last_result = None
         if t == "ready":
             first = self.last_ready == 0.0
             self.receiver_mac, self.channel, self.last_ready = ev["mac"], ev["channel"], now
@@ -121,6 +123,7 @@ class Tally:
         if t == "press":
             result, restarted = self.press(ev["mac"], ev["boot"], ev["counter"], ev["mask"], ev["kind"],
                                            ev["held"], ev["rssi"], now)
+            self.last_result = result
             label = self.remote(ev["mac"]).label
             note = f" ({label} restarted)" if restarted else ""
             if result == "dup":

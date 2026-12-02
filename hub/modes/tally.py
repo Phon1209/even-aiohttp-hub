@@ -1,4 +1,4 @@
-"""Live poll from the per-student ESP-NOW remotes (shared tally lives in core.tally)."""
+"""Tally: live poll from the per-student ESP-NOW remotes (shared tally lives in core.tally)."""
 
 from __future__ import annotations
 
@@ -11,10 +11,10 @@ from .base import Mode
 LEGEND = "\n".join(["White: list/summary", "Red hold: reset", "R+W hold: modes"])
 
 
-class EspNowMode(Mode):
-    id = "espnow"
-    title = "ESP-NOW poll"
-    summary = "Per-student remotes: live shared tally"
+class TallyMode(Mode):
+    id = "tally"
+    title = "Tally poll"
+    summary = "Everyone answers A/B/C: live shared tally"
     requires = [Requirement("espnow_receiver"), Requirement("espnow_remotes"),
                 Requirement("glasses", optional=True), Requirement("web", optional=True)]
 
@@ -30,7 +30,7 @@ class EspNowMode(Mode):
             lines = [f"Remotes  rx {rx}"]
             rem = list(t.remotes.values())
             for r in rem[:5]:
-                lines.append(f"{r.label} {r.last_answer} ({r.presses}) {r.rssi}dBm")
+                lines.append(f"{self.core.remote_name(r.mac)[:10]} {r.last_answer} ({r.presses}) {r.rssi}dBm")
             if len(rem) > 5:
                 lines[-1] = f"+{len(rem) - 4} more"
             if not rem:
@@ -41,14 +41,14 @@ class EspNowMode(Mode):
         missed = sum(r.missed for r in t.remotes.values())
         answered = sum(1 for r in t.remotes.values() if r.presses)
         lines = [
-            f"ESP-NOW poll  rx {rx}",
+            f"Tally poll  rx {rx}",
             f"Presses {t.total} | Remotes {answered}/{len(t.remotes)}",
             f"Now: {now_line}",
             f"Dup {t.duplicates} | Missed {missed}",
         ]
         last = max(t.remotes.values(), key=lambda r: r.last_seen, default=None)
         if last and last.presses:
-            lines.append(f"Last: {last.label} {last.last_answer}")
+            lines.append(f"Last: {self.core.remote_name(last.mac)[:10]} {last.last_answer}")
         return "\n".join(lines)[:MAX_CHARS]
 
     def legend(self) -> str:
@@ -68,4 +68,4 @@ class EspNowMode(Mode):
             self.view ^= 1
 
     def snapshot(self) -> dict:
-        return {"view": self.view, **self.core.tally.snapshot(time.monotonic())}
+        return {"view": self.view, "names": self.core.remote_names(), **self.core.tally.snapshot(time.monotonic())}
