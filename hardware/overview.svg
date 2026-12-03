@@ -1,0 +1,55 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450' width='800' height='450' role='img' aria-label='System overview: remotes, clicker, receiver, hub, web page, phone and glasses'>
+<title>System overview: remotes, clicker, receiver, hub, web page, phone and glasses</title>
+<rect width='800' height='450' fill='white'/>
+<rect x='30' y='40' width='170' height='90' rx='10' fill='#fdf6e3' stroke='#d4b86a' stroke-width='2'/>
+<text x='115.0' y='64' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>Student remotes</text>
+<text x='115.0' y='84' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>ESP32-C3, 3 buttons</text>
+<text x='115.0' y='101' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>many (one per student)</text>
+<rect x='30' y='190' width='170' height='90' rx='10' fill='#fdf6e3' stroke='#d4b86a' stroke-width='2'/>
+<text x='115.0' y='214' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>G2-Combo clicker</text>
+<text x='115.0' y='234' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>ESP32-S3, 3 buttons</text>
+<text x='115.0' y='251' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>teacher's hand</text>
+<rect x='290' y='40' width='170' height='90' rx='10' fill='#fdf6e3' stroke='#d4b86a' stroke-width='2'/>
+<text x='375.0' y='64' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>ESP-NOW receiver</text>
+<text x='375.0' y='84' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>ESP32-C3</text>
+<text x='375.0' y='101' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>USB into the laptop</text>
+<rect x='290' y='190' width='170' height='190' rx='10' fill='#e8f0fe' stroke='#7a9bd8' stroke-width='2'/>
+<text x='375.0' y='214' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>Laptop: the hub</text>
+<text x='375.0' y='234' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>run.py</text>
+<text x='375.0' y='251' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'></text>
+<text x='375.0' y='268' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>modes: agenda, tally,</text>
+<text x='375.0' y='285' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>hand raise, checklist,</text>
+<text x='375.0' y='302' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>notepad</text>
+<text x='375.0' y='319' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'></text>
+<text x='375.0' y='336' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>web page :8790</text>
+<rect x='570' y='40' width='190' height='90' rx='10' fill='#f0f4f8' stroke='#9fb3c8' stroke-width='2'/>
+<text x='665.0' y='64' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>Browser</text>
+<text x='665.0' y='84' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>control web page</text>
+<text x='665.0' y='101' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>(teacher or projector)</text>
+<rect x='570' y='190' width='190' height='90' rx='10' fill='#f0f4f8' stroke='#9fb3c8' stroke-width='2'/>
+<text x='665.0' y='214' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>Phone + Even app</text>
+<text x='665.0' y='234' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>glasses app (Vite :5175)</text>
+<text x='665.0' y='251' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>WebSocket to the hub</text>
+<rect x='570' y='320' width='190' height='70' rx='10' fill='#e4f1ea' stroke='#2f6f4f' stroke-width='2'/>
+<text x='665.0' y='344' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>G2 glasses</text>
+<text x='665.0' y='364' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>576x288 green display</text>
+<defs><marker id='a1343' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2b6cb0'/></marker></defs>
+<line x1='200' y1='85' x2='290' y2='85' stroke='#2b6cb0' stroke-width='3' stroke-dasharray='7 5' marker-end='url(#a1343)'/>
+<text x='245.0' y='77.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='#2b6cb0' text-anchor='middle'>ESP-NOW</text>
+<defs><marker id='a87573' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1f2933'/></marker></defs>
+<line x1='375' y1='130' x2='375' y2='190' stroke='#1f2933' stroke-width='3' marker-end='url(#a87573)'/>
+<text x='423.0' y='164.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='#1f2933' text-anchor='middle'>USB serial</text>
+<defs><marker id='a47791' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#6b46c1'/></marker></defs>
+<line x1='200' y1='235' x2='290' y2='235' stroke='#6b46c1' stroke-width='3' stroke-dasharray='7 5' marker-end='url(#a47791)'/>
+<text x='245.0' y='227.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='#6b46c1' text-anchor='middle'>BLE</text>
+<defs><marker id='a34893' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1f2933'/></marker></defs>
+<line x1='460' y1='215' x2='570' y2='235' stroke='#1f2933' stroke-width='3' marker-end='url(#a34893)'/>
+<text x='515.0' y='247.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='#1f2933' text-anchor='middle'>WebSocket</text>
+<defs><marker id='a48800' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1f2933'/></marker></defs>
+<line x1='460' y1='165' x2='570' y2='90' stroke='#1f2933' stroke-width='3' marker-end='url(#a48800)'/>
+<text x='487.0' y='113.5' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='#1f2933' text-anchor='middle'>HTTP + WS</text>
+<defs><marker id='a36827' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#6b46c1'/></marker></defs>
+<line x1='665' y1='280' x2='665' y2='320' stroke='#6b46c1' stroke-width='3' stroke-dasharray='7 5' marker-end='url(#a36827)'/>
+<text x='687.0' y='304.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='#6b46c1' text-anchor='middle'>BLE</text>
+<text x='30' y='425' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#52606d' text-anchor='start'>Dashed = radio, solid = cable or network. All logic lives in the hub; the glasses app only shows text and sends tap/up/down.</text>
+</svg>

@@ -15,6 +15,10 @@ page for Notepad and Checklist.
 Every launch of a mode lists the equipment it needs and what is missing, on the glasses (first
 6 s), the web page and the terminal.
 
+## Hardware and flashing
+Wiring diagrams for the three device types (clicker, student remote, receiver) are in `hardware/`;
+one-command flash scripts are in `firmware/` (`./flash.sh clicker|receiver|remote`, `.lash.ps1 ...`).
+
 ## Run
 
 | | Windows | Fedora / Arch |

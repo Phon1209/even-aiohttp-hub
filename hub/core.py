@@ -49,6 +49,7 @@ class Core:
         self.ble_enabled = ble_enabled
         self.ble_state = "off" if not ble_enabled else "starting"
         self.ble_error: str | None = None
+        self.ble_seen: list[dict] = []  # devices from the last scan: name, address, rssi, match
         self.led_writer = None  # async callable(int) while the clicker is connected
         self.last_gesture_at: float | None = None
         self.serial_enabled = serial_enabled
@@ -298,7 +299,8 @@ class Core:
             "override": self.override is not None,
             "glasses": len(self.glasses),
             "web": len(self.web),
-            "ble": {"enabled": self.ble_enabled, "state": self.ble_state, "error": self.ble_error},
+            "ble": {"enabled": self.ble_enabled, "state": self.ble_state, "error": self.ble_error,
+                    "seen": self.ble_seen},
             "serial": {"enabled": self.serial_enabled, "state": self.serial_state,
                        "port": self.serial_port, "error": self.serial_error},
             "urls": self.urls,

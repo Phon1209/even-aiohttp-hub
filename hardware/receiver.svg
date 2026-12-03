@@ -1,0 +1,49 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 420' width='820' height='420' role='img' aria-label='ESP-NOW receiver: ESP32-C3 on USB receiving radio from remotes'>
+<title>ESP-NOW receiver: ESP32-C3 on USB receiving radio from remotes</title>
+<rect width='820' height='420' fill='white'/>
+<rect x='40' y='60' width='170' height='70' rx='10' fill='#fdf6e3' stroke='#d4b86a' stroke-width='2'/>
+<text x='125.0' y='84' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>Remote 1</text>
+<text x='125.0' y='104' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>ESP32-C3 SuperMini</text>
+<text x='125.0' y='121' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>3 buttons</text>
+<defs><marker id='a37663' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2b6cb0'/></marker></defs>
+<line x1='210' y1='95' x2='330' y2='172' stroke='#2b6cb0' stroke-width='3' stroke-dasharray='7 5' marker-end='url(#a37663)'/>
+<rect x='40' y='150' width='170' height='70' rx='10' fill='#fdf6e3' stroke='#d4b86a' stroke-width='2'/>
+<text x='125.0' y='174' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>Remote 2</text>
+<text x='125.0' y='194' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>ESP32-C3 SuperMini</text>
+<text x='125.0' y='211' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>3 buttons</text>
+<defs><marker id='a89026' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2b6cb0'/></marker></defs>
+<line x1='210' y1='185' x2='330' y2='190' stroke='#2b6cb0' stroke-width='3' stroke-dasharray='7 5' marker-end='url(#a89026)'/>
+<rect x='40' y='240' width='170' height='70' rx='10' fill='#fdf6e3' stroke='#d4b86a' stroke-width='2'/>
+<text x='125.0' y='264' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>Remote 3</text>
+<text x='125.0' y='284' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>ESP32-C3 SuperMini</text>
+<text x='125.0' y='301' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>3 buttons</text>
+<defs><marker id='a90177' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#2b6cb0'/></marker></defs>
+<line x1='210' y1='275' x2='330' y2='208' stroke='#2b6cb0' stroke-width='3' stroke-dasharray='7 5' marker-end='url(#a90177)'/>
+<text x='270' y='38' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#2b6cb0' text-anchor='middle'>ESP-NOW radio (channel 1, no router)</text>
+<rect x='330' y='100' width='230' height='190' rx='14' fill='#e4f1ea' stroke='#2f6f4f' stroke-width='3'/>
+<text x='445.0' y='130' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='17' font-weight='bold' fill='#1f2933' text-anchor='middle'>ESP32-C3 SuperMini</text>
+<text x='445.0' y='150' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>ESP-NOW receiver</text>
+<text x='445' y='175' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>No wiring.</text>
+<text x='445' y='195' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>Only the USB-C cable.</text>
+<text x='445' y='215' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>Prints R / D / H / P lines</text>
+<text x='445' y='232' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>to Serial (native USB) and</text>
+<text x='445' y='249' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>Serial0 (UART pins)</text>
+<rect x='418' y='262' width='54' height='26' rx='5' fill='#cbd2d9' stroke='#1f2933' stroke-width='2'/>
+<text x='445' y='280' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#1f2933' text-anchor='middle'>USB-C</text>
+<text x='445' y='306' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#52606d' text-anchor='middle'></text>
+<defs><marker id='a91384' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#1f2933'/></marker></defs>
+<line x1='560' y1='190' x2='660' y2='190' stroke='#1f2933' stroke-width='3' marker-end='url(#a91384)'/>
+<text x='610.0' y='182.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='#1f2933' text-anchor='middle'>USB serial</text>
+<text x='610' y='207' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#52606d' text-anchor='middle'>115200 baud</text>
+<rect x='660' y='120' width='130' height='140' rx='10' fill='#f0f4f8' stroke='#9fb3c8' stroke-width='2'/>
+<text x='725.0' y='144' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='middle'>Laptop</text>
+<text x='725.0' y='164' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>runs the hub</text>
+<text x='725.0' y='181' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>(run.py)</text>
+<text x='725.0' y='198' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'></text>
+<text x='725.0' y='215' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>Windows: COMx</text>
+<text x='725.0' y='232' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>Linux: /dev/ttyACM0</text>
+<text x='30' y='340' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1f2933' text-anchor='start'>The receiver is the only board that stays plugged into the laptop. A remote finds it by broadcasting DISCOVER;</text>
+<text x='30' y='360' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1f2933' text-anchor='start'>after that, presses go straight to the receiver's MAC, so the radio confirms each one.</text>
+<text x='30' y='380' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='start'>Linux: your user needs the serial group (Fedora: dialout, Arch: uucp). The hub finds the port by listening for the 'R' heartbeat.</text>
+<text x='30' y='398' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='start'>Any ESP32 works as the receiver (S3 too); build with CDCOnBoot=cdc.</text>
+</svg>

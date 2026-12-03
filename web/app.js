@@ -70,6 +70,15 @@ function render() {
   $('equipment').replaceChildren(...active.items.map(itemRow));
   renderPreflight(s.preflight);
 
+  // Bluetooth scan list: helps when the clicker is not found (wrong name, out of range, taken by another device)
+  $('ble-card').hidden = !s.ble.enabled;
+  $('ble-state').textContent = `State: ${s.ble.state}` + (s.ble.error ? ` — ${s.ble.error}` : '')
+    + (s.ble.seen.length ? '' : ' — no scan finished yet');
+  $('ble-seen').replaceChildren(
+    h('tr', {}, ...['Name', 'Address', 'Signal', ''].map((t) => h('th', {}, t))),
+    ...s.ble.seen.map((d) => h('tr', {}, h('td', {}, d.name || '(no name)'), h('td', {}, d.address),
+      h('td', {}, d.rssi + ' dBm'), h('td', {}, d.match ? '← the clicker' : ''))));
+
   // per-mode panels
   document.querySelectorAll('.mode-panel').forEach((p) => p.classList.toggle('show', p.dataset.mode === s.mode));
   if (s.mode === 'agenda') renderAgenda(s.data.agenda);

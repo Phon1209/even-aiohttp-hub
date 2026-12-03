@@ -1,0 +1,59 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 530' width='800' height='530' role='img' aria-label='G2-Combo clicker wiring: ESP32-S3 with yellow, red and white buttons'>
+<title>G2-Combo clicker wiring: ESP32-S3 with yellow, red and white buttons</title>
+<rect width='800' height='530' fill='white'/>
+<rect x='30' y='30' width='270' height='400' rx='14' fill='#e4f1ea' stroke='#2f6f4f' stroke-width='3'/>
+<text x='165.0' y='60' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='17' font-weight='bold' fill='#1f2933' text-anchor='middle'>ESP32-S3-DevKitC-1</text>
+<text x='165.0' y='80' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='middle'>G2-Combo clicker (BLE)</text>
+<circle cx='300' cy='130' r='6' fill='#b8860b' stroke='#7a5c00'/>
+<text x='286' y='135' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='end'>GPIO2</text>
+<text x='286' y='151' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#52606d' text-anchor='end'>yellow</text>
+<circle cx='300' cy='210' r='6' fill='#b8860b' stroke='#7a5c00'/>
+<text x='286' y='215' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='end'>GPIO47</text>
+<text x='286' y='231' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#52606d' text-anchor='end'>red</text>
+<circle cx='300' cy='290' r='6' fill='#b8860b' stroke='#7a5c00'/>
+<text x='286' y='295' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='end'>GPIO1</text>
+<text x='286' y='311' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#52606d' text-anchor='end'>white</text>
+<circle cx='300' cy='380' r='6' fill='#b8860b' stroke='#7a5c00'/>
+<text x='286' y='385' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='14' font-weight='bold' fill='#1f2933' text-anchor='end'>GND</text>
+<rect x='60' y='320' width='130' height='44' rx='6' fill='white' stroke='#2f6f4f' stroke-dasharray='5 3'/>
+<text x='125' y='339' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='#1f2933' text-anchor='middle'>WS2812 RGB LED</text>
+<text x='125' y='355' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#52606d' text-anchor='middle'>onboard, GPIO48 / 38</text>
+<text x='60' y='100' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='start'>Flash through the</text>
+<text x='60' y='116' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='#1f2933' text-anchor='start'>UART / COM USB port</text>
+<text x='60' y='160' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='start'>BOOT + RESET:</text>
+<text x='60' y='176' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='start'>flashing only</text>
+<rect x='60' y='395' width='54' height='26' rx='5' fill='#cbd2d9' stroke='#1f2933' stroke-width='2'/>
+<text x='87' y='413' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='bold' fill='#1f2933' text-anchor='middle'>USB-C</text>
+<text x='87' y='439' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' font-weight='normal' fill='#52606d' text-anchor='middle'>UART/COM: flash + power</text>
+<path d='M300,130 L470,130' fill='none' stroke='#e0a800' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round'/>
+<rect x='509.0' y='96' width='92' height='20' rx='4' fill='#e0a800' opacity='0.9'/>
+<text x='555.0' y='111' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='#1f2933' text-anchor='middle'>Yellow</text>
+<circle cx='470' cy='130' r='5' fill='white' stroke='#1f2933' stroke-width='2'/>
+<circle cx='640' cy='130' r='5' fill='white' stroke='#1f2933' stroke-width='2'/>
+<line x1='475' y1='130' x2='628' y2='116' stroke='#1f2933' stroke-width='3' stroke-linecap='round'/>
+<path d='M640,130 L700,130' fill='none' stroke='#111111' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round'/>
+<path d='M300,210 L470,210' fill='none' stroke='#d93025' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round'/>
+<rect x='509.0' y='176' width='92' height='20' rx='4' fill='#d93025' opacity='0.9'/>
+<text x='555.0' y='191' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='white' text-anchor='middle'>Red</text>
+<circle cx='470' cy='210' r='5' fill='white' stroke='#1f2933' stroke-width='2'/>
+<circle cx='640' cy='210' r='5' fill='white' stroke='#1f2933' stroke-width='2'/>
+<line x1='475' y1='210' x2='628' y2='196' stroke='#1f2933' stroke-width='3' stroke-linecap='round'/>
+<path d='M640,210 L700,210' fill='none' stroke='#111111' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round'/>
+<path d='M300,290 L470,290' fill='none' stroke='#9aa0a6' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round'/>
+<rect x='509.0' y='256' width='92' height='20' rx='4' fill='#9aa0a6' opacity='0.9'/>
+<text x='555.0' y='271' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='bold' fill='white' text-anchor='middle'>White</text>
+<circle cx='470' cy='290' r='5' fill='white' stroke='#1f2933' stroke-width='2'/>
+<circle cx='640' cy='290' r='5' fill='white' stroke='#1f2933' stroke-width='2'/>
+<line x1='475' y1='290' x2='628' y2='276' stroke='#1f2933' stroke-width='3' stroke-linecap='round'/>
+<path d='M640,290 L700,290' fill='none' stroke='#111111' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round'/>
+<path d='M700,130 L700,380 L300,380' fill='none' stroke='#111111' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round'/>
+<line x1='700' y1='380' x2='700' y2='392' stroke='#1f2933' stroke-width='3'/>
+<line x1='686' y1='392' x2='714' y2='392' stroke='#1f2933' stroke-width='3'/>
+<line x1='691' y1='398' x2='709' y2='398' stroke='#1f2933' stroke-width='3'/>
+<line x1='696' y1='404' x2='704' y2='404' stroke='#1f2933' stroke-width='3'/>
+<text x='700' y='92' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='bold' fill='#1f2933' text-anchor='middle'>Each button goes</text>
+<text x='700' y='109' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1f2933' text-anchor='middle'>from its pin to GND</text>
+<text x='30' y='470' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1f2933' text-anchor='start'>No resistors: the firmware turns on the internal pull-ups (a pressed button reads LOW).</text>
+<text x='30' y='490' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='13' font-weight='normal' fill='#1f2933' text-anchor='start'>Use diagonally opposite legs of each 4-leg tactile switch, so the wire goes across the switch.</text>
+<text x='30' y='510' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' font-weight='normal' fill='#52606d' text-anchor='start'>Pin labels differ between clones: go by the silkscreen. Bits: yellow 0, red 1, white 2 (gesture [mask_lo, mask_hi, kind]).</text>
+</svg>
